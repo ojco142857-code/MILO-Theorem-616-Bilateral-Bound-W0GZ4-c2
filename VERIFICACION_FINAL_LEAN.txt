@@ -1,0 +1,66 @@
+================================================================================
+VERIFICACION FINAL EN LEAN 4.36.0 + MATHLIB Y SYMPY 1.14.0
+Teorema #616 de MILO (cota_w0gz4_por_F4_c2)
+================================================================================
+
+Fecha local (Honda, Tolima, Colombia): 2026-12-23 19:07:58
+Paquete: 104_Teorema_616_Cota_W0GZ4_C2
+Fuente oficial en MILO: FORMAL_N3/AuditoriaSeccion8_13.lean (lineas 187-202)
+Seccion: 8.13 (Consecuencia bilateral en c = 2 con q central)
+Entorno: Lean 4.36.0 (v4.36.0) + Mathlib, compilacion en serie
+Configuracion de recursos: LEAN_NUM_THREADS=1, -j 1, LEAN_ACTIVOS: 0
+
+--------------------------------------------------------------------------------
+1. COMPILACION FORMAL EN LEAN 4.36.0 + MATHLIB
+--------------------------------------------------------------------------------
+Archivo 1 (extracto puro): Teorema616CotaW0GZ4C2.lean
+  EXIT_CODE_1: 0
+  Axiomas (#print axioms):
+    - CuadradosMagicos3x3.Nivel3.cota_w0gz4_por_F4_c2:
+      [propext, Classical.choice, Quot.sound]
+
+Archivo 2 (objetivo Lake verificado): Teorema616CotaW0GZ4C2Verificado.lean
+  EXIT_CODE_2: 0
+  Axiomas (#print axioms):
+    - CuadradosMagicos3x3.Nivel3.cota_w0gz4_por_F4_c2:
+      [propext, Classical.choice, Quot.sound]
+    - MILO.Teorema616Verificado.cota_lineal_gz_y_mejora_17F_616:
+      [propext, Classical.choice, Quot.sound]
+    - MILO.Teorema616Verificado.cota_bilateral_W_y_brecha_616:
+      [propext, Classical.choice, Quot.sound]
+    - MILO.Teorema616Verificado.generalizacion_constante_exponente_616:
+      [propext, Classical.choice, Quot.sound]
+    - MILO.Teorema616Verificado.estructura_constante_167042_616:
+      [propext, Classical.choice, Quot.sound]
+    - MILO.Teorema616Verificado.testigos_y_necesidad_616:
+      [propext, Classical.choice, Quot.sound]
+    - MILO.Teorema616Verificado.teorema_616_maestro:
+      [propext, Classical.choice, Quot.sound]
+
+Auditoria de limpieza formal:
+  - Errores de compilacion: 0
+  - Advertencias: 0
+  - sorry: 0
+  - sorryAx: 0
+  - native_decide: 0
+  - Axiomas no estandar: 0
+  - Procesos Lean activos al finalizar: LEAN_ACTIVOS: 0
+
+--------------------------------------------------------------------------------
+2. VERIFICACION SIMBOLICA INDEPENDIENTE EN SYMPY 1.14.0
+--------------------------------------------------------------------------------
+Script: PRUEBAS/verificar_teorema_616_sympy.py
+Resultado: ALL_OK
+Comprobaciones verificadas en aritmetica exacta:
+  - Factorizacion 167042 = 2 * 17^4 = 2 * 289^2 y 20^4 < 167042 < 21^4.
+  - Identidad 2 * (17 * F)^4 = 167042 * F^4 (mejora gz < 17 F para w0 >= 2).
+  - Testigo admisible en F = 1 (W = 2, w0 = 1, gz = 16) y contraejemplo sin F^4 < W.
+
+--------------------------------------------------------------------------------
+3. ALCANCE HONESTO
+--------------------------------------------------------------------------------
+Certifica incondicionalmente el Teorema #616 (cota_w0gz4_por_F4_c2), sus cinco
+motores estructurales y el Teorema Maestro del paquete.
+No cierra globalmente c = 2, Nivel 3 (N3) ni el problema 9/9 estrictamente
+positivo para omega(E) >= 4.
+================================================================================

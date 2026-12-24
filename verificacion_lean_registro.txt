@@ -1,0 +1,19 @@
+﻿Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+=== VERIFICACION LEAN 4.36.0 + MATHLIB (SERIE, LEAN_NUM_THREADS=1, -j 1) ===
+FECHA_LOCAL_HONDA: 2026-12-23 19:07:58
+PAQUETE: 104_Teorema_616_Cota_W0GZ4_C2 (Teorema #616 - cota_w0gz4_por_F4_c2)
+--- Archivo 1: Teorema616CotaW0GZ4C2.lean ---
+'CuadradosMagicos3x3.Nivel3.cota_w0gz4_por_F4_c2' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT_CODE_1: 0
+--- Archivo 2: Teorema616CotaW0GZ4C2Verificado.lean ---
+'CuadradosMagicos3x3.Nivel3.cota_w0gz4_por_F4_c2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MILO.Teorema616Verificado.cota_lineal_gz_y_mejora_17F_616' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MILO.Teorema616Verificado.cota_bilateral_W_y_brecha_616' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MILO.Teorema616Verificado.generalizacion_constante_exponente_616' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MILO.Teorema616Verificado.estructura_constante_167042_616' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MILO.Teorema616Verificado.testigos_y_necesidad_616' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MILO.Teorema616Verificado.teorema_616_maestro' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT_CODE_2: 0
+LEAN_ACTIVOS: 0

@@ -1,0 +1,187 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,url}
+
+\setlength{\hoffset}{0cm}
+\setlength{\voffset}{0cm}
+\setlength{\oddsidemargin}{-0.04cm}
+\setlength{\evensidemargin}{-0.04cm}
+\setlength{\textwidth}{16cm}
+\setlength{\topmargin}{-0.04cm}
+\setlength{\headheight}{0cm}
+\setlength{\headsep}{0cm}
+\setlength{\textheight}{24.7cm}
+\setlength{\footskip}{1cm}
+\setlength{\emergencystretch}{3em}
+\def\UrlBreaks{\do\/\do\_\do\.\do\-}
+
+\newcounter{tablacnt}
+\newcommand{\tablacaption}[1]{\stepcounter{tablacnt}\par\medskip\noindent\textbf{Tabla \thetablacnt:} #1\par\medskip}
+
+\begin{document}
+
+\begin{center}
+{\LARGE \textbf{Demostración Completa del Teorema \#616 de MILO}}\\[0.35em]
+{\large Consecuencia bilateral en $c = 2$ con $q$ central: $w_0 g_z^4 < 167\,042 F^4$ (\path{cota_w0gz4_por_F4_c2})}\\[0.55em]
+{\normalsize Guillermo Antonio Rojas Avilés}\\
+{\small MILO, Honda, Tolima, Colombia \;|\; \url{https://cuadradosmagicos3x3.com/}}\\
+{\small 23 de diciembre de 2026}
+\end{center}
+
+\section{Introducción y alcance del resultado}
+
+En el programa MILO para el problema abierto del cuadrado mágico $3 \times 3$ de nueve cuadrados perfectos estrictamente positivos ($+z^2 > 0$, $z \in \mathbb{Z}_{>0}$, nueve entradas distintas y primitivas con las ocho sumas mágicas iguales a $3 E^2$), los niveles $N_1$ y $N_2$ están cerrados y el ataque a Nivel~3 ($N_3$) en la Sección~8.13 (\path{FORMAL_N3/AuditoriaSeccion8_13.lean}, líneas 187--202) acopla la cota inferior $F^4 < W$ (proveniente del Teorema~\#615 en la rama $c = 2$ con $q$ central) con la cota superior de producto $w_0 g_z^4 W < 167\,042 F^8$ mediante el Teorema~\#616:
+
+\begin{quote}
+\textbf{Enunciado completo (Teorema \#616).} \emph{Para \path{cota_w0gz4_por_F4_c2}, sean $F, W, w_0, g_z \in \mathbb{Z}$ tales que $F > 0$, $w_0 > 0$, $g_z > 0$, $F^4 < W$ y $w_0 g_z^4 W < 167\,042 F^8$. Entonces:}
+\[
+  w_0 g_z^4 < 167\,042 F^4.
+\]
+\end{quote}
+
+Sobre este núcleo, el paquete autocontenido \path{104_Teorema_616_Cota_W0GZ4_C2} certifica en Lean~4.36.0 + Mathlib cinco motores estructurales y un Teorema Maestro unificado:
+\begin{itemize}
+  \item \textbf{Motor 1 (\path{cota_lineal_gz_y_mejora_17F_616}):} extracción de raíz cuarta entera: $g_z < 21 F$ en general, $w_0 < 167\,042 F^4$, y mejora exacta $g_z < 17 F$ cuando $w_0 \ge 2$.
+  \item \textbf{Motor 2 (\path{cota_bilateral_W_y_brecha_616}):} encapsulamiento bilateral $F^4 + 1 \le W < 167\,042 F^8$, refinamiento por brecha $w_0 g_z^4 (F^4 + 1) < 167\,042 F^8$ y cota $w_0 g_z^4 \le 83\,520$ en $F = 1$.
+  \item \textbf{Motor 3 (\path{generalizacion_constante_exponente_616}):} generalización paramétrica a toda constante $C \in \mathbb{Z}$ y todo exponente $k \in \mathbb{N}$: $F^k < W \land A W < C F^{2k} \implies A < C F^k \land C > 0$.
+  \item \textbf{Motor 4 (\path{estructura_constante_167042_616}):} factorización exacta $167\,042 = 2 \cdot 17^4 = 2 \cdot 289^2$, acotación $20^4 < 167\,042 < 21^4$ e identidad $167\,042 F^4 = 2 (17 F)^4$.
+  \item \textbf{Motor 5 (\path{testigos_y_necesidad_616}):} testigo admisible en $F = 1$ ($(W, w_0, g_z) = (2, 1, 16)$) y contraejemplo que prueba la necesidad estricta de $F^4 < W$.
+\end{itemize}
+
+\noindent\textbf{Delimitación honesta del alcance.} Esta demostración certifica incondicionalmente el Teorema~\#616 y sus cinco motores estructurales sobre $\mathbb{Z}$. No cierra globalmente la rama $c = 2$, no cierra globalmente Nivel~3 ($N_3$) ni resuelve el problema $9/9$ estrictamente positivo para $\omega(E) \ge 4$.
+
+\section{Paso 1: Demostración íntegra del Teorema \#616 y versión paramétrica (Motor 3)}
+
+\subsection{Prueba directa de \texttt{cota\_w0gz4\_por\_F4\_c2}}
+
+Sean $F, W, w_0, g_z \in \mathbb{Z}$ con $F > 0$, $w_0 > 0$, $g_z > 0$, $F^4 < W$ y $w_0 g_z^4 W < 167\,042 F^8$.
+\begin{enumerate}
+  \item De $F > 0$ se sigue $F^4 > 0$; de $w_0 > 0$ y $g_z > 0$ se sigue $g_z^4 > 0$ y $w_0 g_z^4 > 0$.
+  \item Multiplicando la desigualdad estricta $F^4 < W$ por $w_0 g_z^4 > 0$:
+  \[
+    (w_0 g_z^4) F^4 < (w_0 g_z^4) W.
+  \]
+  \item Combinando por transitividad con $w_0 g_z^4 W < 167\,042 F^8$ y reagrupando $F^4$ a la izquierda:
+  \[
+    F^4 (w_0 g_z^4) = (w_0 g_z^4) F^4 < (w_0 g_z^4) W < 167\,042 F^8 = F^4 (167\,042 F^4).
+  \]
+  \item Como $F^4 > 0$ (en particular $F^4 \ge 0$), la cancelación monótona por la izquierda en $\mathbb{Z}$ produce
+  \[
+    w_0 g_z^4 < 167\,042 F^4. \qquad \square
+  \]
+\end{enumerate}
+
+\subsection{Generalización paramétrica $(C, k)$ (Motor 3)}
+
+El argumento es enteramente estructural y no depende ni del exponente $4$ ni del coeficiente $167\,042$. Para cualesquiera $F, W, A, C \in \mathbb{Z}$ y $k \in \mathbb{N}$ con $F > 0$, $A > 0$, $F^k < W$ y $A W < C F^{2k}$, se procede en cuatro pasos exactos:
+\begin{enumerate}
+  \item Por inducción elemental sobre $k \in \mathbb{N}$, $F > 0 \implies F^k > 0$.
+  \item Multiplicando $F^k < W$ a la izquierda por $A > 0$ se obtiene $A F^k < A W$.
+  \item Usando la ley de potencias $F^{2k} = F^k \cdot F^k$ y la transitividad con $A W < C F^{2k}$:
+  \[
+    F^k A = A F^k < A W < C F^{2k} = F^k (C F^k).
+  \]
+  \item Cancelando $F^k > 0$ por la izquierda se concluye $A < C F^k$. Además, si fuera $C \le 0$, como $F^k > 0$ se tendría $C F^k \le 0 < A$, contradiciendo $A < C F^k$; por tanto $C > 0$ queda forzado automáticamente.
+\end{enumerate}
+Especializando $k = 4$, $A = w_0 g_z^4$ y $C = 167\,042$ se recupera el Teorema~\#616 como corolario inmediato del Motor~3.
+
+\section{Paso 2: Estructura de $167\,042 = 2 \cdot 17^4$ y cotas lineales sobre $g_z$ (Motores 1 y 4)}
+
+La constante $167\,042$ del Teorema~\#616 factoriza en potencias de $2$ y $17$ como
+\[
+  167\,042 = 2 \cdot 83\,521 = 2 \cdot 289^2 = 2 \cdot 17^4,
+\]
+lo cual implica la identidad polinómica exacta $167\,042 F^4 = 2 (17 F)^4$ para todo $F \in \mathbb{Z}$. Asimismo, evaluando las cuartas potencias enteras vecinas:
+\[
+  20^4 = 160\,000 < 167\,042 < 194\,481 = 21^4.
+\]
+Para extraer cotas lineales sobre $g_z$ a partir de desigualdades de grado cuatro en $\mathbb{Z}_{>0}$, establecemos el lema de monotonía estricta de la cuarta potencia: para $a, b \in \mathbb{Z}$ con $0 < a$ y $a \le b$, se cumple primero $a^2 \le b^2$ (al ser $b^2 - a^2 = (b - a)(b + a) \ge 0$) y, repitiendo el argumento sobre $0 < a^2 \le b^2$, resulta $a^4 \le b^4$. En contraposición, $b^4 < a^4$ con $a > 0$ fuerza necesariamente $b < a$. Aplicando esto a $w_0 g_z^4 < 167\,042 F^4$:
+\begin{enumerate}
+  \item \textbf{Régimen general ($w_0 \ge 1$):} Como $g_z^4 > 0$ y $w_0 \ge 1$, resulta
+  \[
+    g_z^4 \le w_0 g_z^4 < 167\,042 F^4 < 194\,481 F^4 = (21 F)^4.
+  \]
+  Como $21 F > 0$, la contraposición de la monotonía de $x \mapsto x^4$ da inmediatamente $g_z < 21 F$. La constante $21$ es óptima en $\mathbb{Z}$ para este paso, ya que $20^4 = 160\,000 < 167\,042$ permite $g_z = 20 F$ en la desigualdad $g_z^4 < 167\,042 F^4$. Simétricamente, como $g_z \ge 1 \implies g_z^4 \ge 1$, también $w_0 \le w_0 g_z^4 < 167\,042 F^4$.
+  \item \textbf{Régimen $w_0 \ge 2$:} Multiplicando $g_z^4 > 0$ por $2 \le w_0$ resulta
+  \[
+    2 g_z^4 \le w_0 g_z^4 < 167\,042 F^4 = 2 (17 F)^4 \implies g_z^4 < (17 F)^4.
+  \]
+  Como $17 F > 0$, el mismo argumento de doble elevación al cuadrado entrega la cota exacta $g_z < 17 F$. Aquí no existe pérdida alguna por aproximación de raíz cuarta: el cociente $167\,042 / 2 = 83\,521$ es exactamente $17^4$, de modo que $g_z \le 17 F - 1$ es la mejor cota lineal posible derivada de $2 g_z^4 < 167\,042 F^4$.
+\end{enumerate}
+
+\section{Paso 3: Encapsulamiento bilateral de $W$ y brecha discreta $+1$ (Motor 2)}
+
+Dado que $F^4$ y $W$ son enteros y $F^4 < W$, se cumple la cota entera $F^4 + 1 \le W$. Por otro lado, como $w_0 \ge 1$ y $g_z \ge 1$, se tiene $w_0 g_z^4 \ge 1$, y al ser $W > F^4 > 0$, resulta $W \le w_0 g_z^4 W < 167\,042 F^8$. Se obtiene así el encapsulamiento bilateral
+\[
+  F^4 + 1 \le W < 167\,042 F^8.
+\]
+Además, sustituyendo $F^4 + 1 \le W$ en la cota superior $w_0 g_z^4 W < 167\,042 F^8$ (con $w_0 g_z^4 > 0$) se obtiene la desigualdad refinada
+\[
+  w_0 g_z^4 (F^4 + 1) \le w_0 g_z^4 W < 167\,042 F^8,
+\]
+equivalente en aritmética entera a $w_0 g_z^4 \le \lfloor (167\,042 F^8 - 1)/(F^4 + 1) \rfloor$. En particular, cuando $F = 1$, se tiene $F^4 + 1 = 2$ y $2 (w_0 g_z^4) < 167\,042$, de donde $w_0 g_z^4 \le 83\,520$ (exactamente la mitad menos $1$ de la cota genérica $167\,041$). La Tabla~1 ilustra el efecto de estos refinamientos para los primeros valores de $F$.
+
+\begin{center}
+{\small
+\begin{tabular}{|r|r|r|r|r|}
+\hline
+\textbf{$F$} & \textbf{Cota genérica $w_0 g_z^4$} & \textbf{Cota por brecha $F^4+1$} & \textbf{Máx.\ $g_z$ ($w_0=1$)} & \textbf{Máx.\ $g_z$ ($w_0 \ge 2$)} \\
+\hline
+$1$ & $< 167\,042$ & $\le 83\,520$ & $16$ & $14$ \\
+$2$ & $< 2\,672\,672$ & $\le 2\,515\,455$ & $39$ & $33$ \\
+$3$ & $< 13\,530\,402$ & $\le 13\,365\,397$ & $60$ & $50$ \\
+$5$ & $< 104\,401\,250$ & $\le 104\,234\,474$ & $101$ & $84$ \\
+$10$ & $< 1\,670\,420\,000$ & $\le 1\,670\,252\,974$ & $202$ & $169$ \\
+\hline
+\end{tabular}
+}
+\tablacaption{Comparación de cotas efectivas sobre $w_0 g_z^4$ y $g_z$ para $F \in \{1, 2, 3, 5, 10\}$.}
+\end{center}
+
+\section{Paso 4: Acoplamiento con el Teorema \#615, testigos y necesidad de hipótesis (Motor 5)}
+
+En la cadena deductiva de la Sección~8.13, el Teorema~\#615 (\path{cota_F4G_lt_QW_c2}) provee la cota pitagórica $F^4 G < Q W$, la cual —en el régimen normalizado de $c = 2$ con $q$ central— suministra la hipótesis de entrada $F^4 < W$ del Teorema~\#616. Al combinarse con la desigualdad de producto $w_0 g_z^4 W < 167\,042 F^8$, la variable $W$ queda eliminada y el grado en $F$ se reduce exactamente a la mitad.
+
+El Motor~5 (\path{testigos_y_necesidad_616}) certifica simultáneamente un testigo admisible que muestra que el dominio del Teorema~\#616 es no vacío y un contraejemplo que demuestra la necesidad estricta de la hipótesis $F^4 < W$:
+\begin{itemize}
+  \item \textbf{Testigo admisible en $F = 1$:} $(F, W, w_0, g_z) = (1, 2, 1, 16)$ satisface todas las hipótesis del Teorema~\#616: $F = 1 > 0$, $w_0 = 1 > 0$, $g_z = 16 > 0$, $1^4 = 1 < 2 = W$, y $1 \cdot 16^4 \cdot 2 = 131\,072 < 167\,042 = 167\,042 \cdot 1^8$; la conclusión se verifica como $65\,536 < 167\,042$. Obsérvese además que $g_z = 16$ es el máximo entero admisible en $F = 1$, pues $17^4 \cdot 2 = 167\,042 \not< 167\,042$.
+  \item \textbf{Necesidad estricta de $F^4 < W$:} La cuaterna $(F, W, w_0, g_z) = (2, 1, 167\,042, 2)$ tiene todas las variables estrictamente positivas y satisface la cota superior $167\,042 \cdot 2^4 \cdot 1 = 2\,672\,672 < 42\,762\,752 = 167\,042 \cdot 2^8$, pero incumple $F^4 < W$ (pues $2^4 = 16 \not< 1$) y hace fallar la conclusión ($w_0 g_z^4 = 2\,672\,672 = 167\,042 F^4$, por lo que $w_0 g_z^4 \not< 167\,042 F^4$).
+\end{itemize}
+Asimismo, cada condición de positividad en el enunciado desempeña un papel concreto: si $F = 0$, la cota superior $w_0 g_z^4 W < 0$ sería contradictoria para $w_0, g_z, W > 0$ y la cancelación por $F^4$ dejaría de ser válida; si $w_0 \le 0$ con $W > F^4 > 0$, la multiplicación $w_0 g_z^4 F^4 < w_0 g_z^4 W$ invertiría o colapsaría el sentido de la desigualdad.
+
+\section{Paso 5: Correspondencia formal en Lean 4.36.0 y alcance honesto}
+
+El paquete autocontenido \path{104_Teorema_616_Cota_W0GZ4_C2} certifica en serie (\path{LEAN_NUM_THREADS=1}, \path{-j 1}) los dos archivos Lean~4.36.0 + Mathlib junto con SymPy~1.14.0:
+\begin{itemize}
+  \item \path{Teorema616CotaW0GZ4C2.lean}: extracto puro del Teorema~\#616 (\path{cota_w0gz4_por_F4_c2}) en \path{CuadradosMagicos3x3.Nivel3} (\path{EXIT_CODE_1 = 0}).
+  \item \path{Teorema616CotaW0GZ4C2Verificado.lean}: objetivo Lake que importa el extracto puro y certifica los cinco motores estructurales junto con \path{teorema_616_maestro} (\path{EXIT_CODE_2 = 0}).
+  \item \path{PRUEBAS/verificar_teorema_616_sympy.py}: comprobación independiente en aritmética exacta (salida \path{ALL_OK}).
+\end{itemize}
+
+A nivel táctico, la verificación formal prescinde completamente de \path{sorry}, \path{sorryAx} y \path{native_decide}: \path{cota_w0gz4_por_F4_c2} y el Motor~3 combinan \path{positivity}, \path{mul_lt_mul_of_pos_left}, \path{ring}, \path{linarith} y \path{lt_of_mul_lt_mul_left}; el Motor~1 extrae las cotas lineales mediante doble elevación al cuadrado con \path{nlinarith} y \path{omega}; el Motor~2 usa \path{mul_le_mul_of_nonneg_left}, \path{linarith} y \path{omega}; y los Motores~4 y 5 cierran por \path{norm_num} y \path{ring}.
+
+Todas las declaraciones compilaron con \path{0} errores, \path{0} advertencias, \path{0 sorry}, \path{0 sorryAx}, sin \path{native_decide} y \path{LEAN_ACTIVOS: 0}. La Tabla~2 sintetiza la correspondencia formal.
+
+\begin{center}
+{\small
+\begin{tabular}{|p{5.5cm}|p{4.6cm}|p{4.1cm}|}
+\hline
+\textbf{Declaración certificada} & \textbf{Papel en la demostración} & \textbf{Axiomas (\path{#print axioms})} \\
+\hline
+\path{cota_w0gz4_por_F4_c2} & Teorema \#616 oficial (Paso 1) & \path{propext}, \path{Classical.choice}, \path{Quot.sound} \\
+\path{cota_lineal_gz_y_mejora_17F_616} & Motor 1: $g_z < 21 F$ y $g_z < 17 F$ (Paso 2) & \path{propext}, \path{Classical.choice}, \path{Quot.sound} \\
+\path{cota_bilateral_W_y_brecha_616} & Motor 2: brecha $F^4 + 1 \le W$ (Paso 3) & \path{propext}, \path{Classical.choice}, \path{Quot.sound} \\
+\path{generalizacion_constante_exponente_616} & Motor 3: versión $(C, k)$ (Paso 1) & \path{propext}, \path{Classical.choice}, \path{Quot.sound} \\
+\path{estructura_constante_167042_616} & Motor 4: $167\,042 = 2 \cdot 17^4$ (Paso 2) & \path{propext}, \path{Classical.choice}, \path{Quot.sound} \\
+\path{testigos_y_necesidad_616} & Motor 5: testigo y necesidad (Paso 4) & \path{propext}, \path{Classical.choice}, \path{Quot.sound} \\
+\path{teorema_616_maestro} & Teorema Maestro unificado del paquete & \path{propext}, \path{Classical.choice}, \path{Quot.sound} \\
+\hline
+\end{tabular}
+}
+\tablacaption{Resumen completo de declaraciones y axiomas certificados en Lean~4.36.0 + Mathlib.}
+\end{center}
+
+\noindent\textbf{Cierre honesto de alcance.} Queda certificada formalmente la consecuencia bilateral $w_0 g_z^4 < 167\,042 F^4$ (\path{cota_w0gz4_por_F4_c2}, \#616), las cotas lineales $g_z < 21 F$ y $g_z < 17 F$ ($w_0 \ge 2$), el encapsulamiento $F^4 + 1 \le W < 167\,042 F^8$ y la generalización paramétrica $(C, k)$. El cierre global de $c = 2$, el cierre global de Nivel~3 ($N_3$) y el problema $9/9$ estrictamente positivo para $\omega(E) \ge 4$ permanecen abiertos.
+
+\end{document}
